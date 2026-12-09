@@ -19,6 +19,13 @@ if (SENTENCE.length < 1 || SENTENCE.length > 240) {
 if (!SENTENCE.endsWith(".") || SENTENCE.slice(0, -1).includes(".")) {
   throw new Error("sentence must be exactly one sentence");
 }
+// The sentence must name both target metrics and the mechanism that moves
+// them, so it stands on its own when judged against another pitch.
+for (const term of ["badge", "streak", "mints", "checks in"]) {
+  if (!SENTENCE.toLowerCase().includes(term)) {
+    throw new Error(`sentence must mention "${term}"`);
+  }
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
